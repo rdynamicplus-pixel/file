@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Eid Al Etihad 55 Offer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Reem+Kufi:wght@600;700&family=Aref+Ruqaa:wght@700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#EF3340; --green:#009739; --black:#0b0b0b; --white:#fff;
+    --gold:linear-gradient(180deg,#fff7d1 0%,#f6d77c 28%,#d19d34 52%,#f7dc88 72%,#a8731a 100%);
+    --W:1080px; --H:1920px; --ovenH:820px; --headTop:300px; --offerTop:930px; --pizTop:1170px; --bL:400px; --bT:1475px; --footH:150px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#000;width:var(--W);height:var(--H);overflow:hidden;font-family:Cairo,sans-serif}
+  .poster{position:relative;width:var(--W);height:var(--H);overflow:hidden;
+    background:radial-gradient(120% 70% at 50% 100%,#2a0a0d 0%,#0d0606 55%,#050303 100%)}
+  /* oven hero */
+  .oven{position:absolute;inset:0 0 auto 0;height:var(--ovenH,760px);
+    background:url(img/oven.jpg) center 18%/cover;filter:saturate(1.25) brightness(.9) contrast(1.05);-webkit-mask:linear-gradient(180deg,#000 70%,transparent 100%)}
+  .oven::before{content:"";position:absolute;inset:0;background:#ff6a00;mix-blend-mode:multiply;opacity:.55;z-index:1}
+  .oven::after{z-index:2;content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(5,3,3,.15) 0%,rgba(5,3,3,.5) 40%,#070404 100%)}
+  /* arabesque pattern */
+  .pattern{position:absolute;inset:0;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23f6d77c' stroke-width='1.4'%3E%3Cpath d='M45 8 L56 34 L82 45 L56 56 L45 82 L34 56 L8 45 L34 34Z'/%3E%3Crect x='26' y='26' width='38' height='38' transform='rotate(45 45 45)'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask:linear-gradient(180deg,transparent 0%,#000 45%,#000 100%)}
+  /* flag stripe edge */
+  .edge{position:absolute;top:0;bottom:0;right:0;width:26px;background:var(--red);z-index:5}
+  .edge2{position:absolute;top:0;bottom:0;right:26px;width:8px;z-index:5;
+    background:linear-gradient(180deg,var(--green) 0 33.3%,#fff 33.3% 66.6%,#111 66.6%)}
+  /* top bar */
+  .top{position:absolute;top:90px;left:60px;right:80px;display:flex;align-items:center;justify-content:space-between;z-index:6}
+  .logo{width:132px;height:132px;border-radius:50%;padding:5px;background:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:62% 40%;display:block}
+  .date{font-family:Montserrat,sans-serif;text-align:left;color:#f6d77c;letter-spacing:4px;font-weight:600;font-size:20px;line-height:1.5}
+  .date b{display:block;color:#fff;font-weight:800;font-size:26px;letter-spacing:3px}
+  /* headline */
+  .head{position:absolute;top:var(--headTop,150px);left:0;right:0;text-align:center;z-index:6}
+  .eid{font-family:"Reem Kufi";font-weight:700;font-size:66px;line-height:1;
+    background:var(--gold);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+  .num-wrap{position:relative;height:300px;margin-top:4px}
+  .ribbon{position:absolute;left:0;top:70px;width:100%;height:190px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+  .num{position:relative;font-family:Cairo;font-weight:900;font-size:340px;line-height:300px;letter-spacing:-6px;
+    background:var(--gold);-webkit-background-clip:text;color:transparent;
+    -webkit-text-stroke:2px rgba(255,240,190,.35);
+    filter:drop-shadow(0 0 2px #5a3c08) drop-shadow(0 14px 22px rgba(0,0,0,.85))}
+  .greet{font-family:"Aref Ruqaa";font-weight:700;font-size:50px;color:#fff;margin-top:6px;
+    text-shadow:0 4px 14px rgba(0,0,0,.9)}
+  .greet span{color:#f6d77c}
+  /* offer */
+  .offer{position:absolute;top:var(--offerTop,640px);left:0;right:0;text-align:center;z-index:7}
+  .pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:30px;padding:6px 34px 10px;border-radius:40px;
+    box-shadow:0 0 0 3px #f6d77c,0 10px 24px rgba(239,51,64,.45)}
+  .title{font-weight:900;font-size:96px;line-height:1.2;color:#fff;margin-top:10px;text-shadow:0 6px 18px rgba(0,0,0,.8)}
+  .title em{font-style:normal;text-shadow:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8));background:linear-gradient(180deg,#fff3c0 10%,#f6d77c 45%,#e0aa3e 90%);-webkit-background-clip:text;color:transparent}
+  /* pizzas */
+  .pizzas{position:absolute;top:var(--pizTop,822px);left:0;right:0;height:380px;z-index:8}
+  .pz{position:absolute;border-radius:50%;padding:7px;background:var(--gold);
+    box-shadow:0 24px 40px rgba(0,0,0,.75),0 0 0 10px rgba(246,215,124,.08)}
+  .pz img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .pz.a{width:330px;height:330px;right:70px;top:40px}
+  .pz.c{width:330px;height:330px;left:70px;top:40px}
+  .pz.b{width:390px;height:390px;left:50%;margin-left:-195px;top:0;z-index:2}
+  /* price badge */
+  .badge{position:absolute;z-index:9;width:250px;height:250px;left:var(--bL,40px);top:var(--bT,680px);transform:rotate(-10deg)}
+  .badge .burst{position:absolute;inset:0;background:var(--gold);
+    clip-path:polygon(50% 0%,59% 9%,71% 4%,75% 16%,88% 15%,86% 28%,97% 34%,91% 45%,100% 54%,90% 61%,93% 74%,81% 77%,78% 90%,66% 87%,58% 98%,50% 90%,40% 98%,33% 87%,21% 90%,18% 77%,6% 74%,10% 61%,0% 54%,9% 45%,3% 34%,14% 28%,12% 15%,25% 16%,29% 4%,41% 9%);
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+  .badge .in{position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5a66,#c8101e 70%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;border:3px solid #fff3c4;text-align:center}
+  .badge .only{font-size:22px;font-weight:800;line-height:1;margin-bottom:-4px}
+  .badge .price{font-size:96px;font-weight:900;line-height:.95;font-family:Cairo}
+  .badge .cur{font-size:30px;font-weight:800;line-height:1}
+  /* footer */
+  .foot{position:absolute;bottom:0;left:0;right:0;height:var(--footH,118px);z-index:6;display:flex;align-items:center;justify-content:space-between;
+    padding:0 84px 0 60px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
+  .foot .bars{position:absolute;top:0;left:0;right:0;height:10px;
+    background:linear-gradient(90deg,#111 0 33%,#fff 33% 66%,var(--green) 66%)}
+  .brand{font-family:"Reem Kufi";font-weight:700;font-size:38px;color:#fff;line-height:1.1}
+  .brand small{display:block;font-family:Cairo;font-weight:600;font-size:22px;color:#f6d77c}
+  .cta{background:var(--gold);color:#3a2300;font-weight:900;font-size:32px;padding:8px 36px 12px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  .note{color:rgba(255,255,255,.75);font-size:20px;font-weight:600;text-align:center;line-height:1.35}
+  /* sparkles */
+  .spark{position:absolute;z-index:6;width:var(--s);height:var(--s);background:#fff1b8;
+    clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px #ffd86b)}
+.pizzas{transform:scale(1.08);transform-origin:50% 0}
+  .num{font-size:400px;line-height:340px} .num-wrap{height:340px} .ribbon{top:85px;height:210px}
+  .eid{font-size:80px} .greet{font-size:58px;margin-top:20px} .title{font-size:110px}
+  .badge{width:280px;height:280px} .badge .price{font-size:110px}
+  .foot{padding-bottom:20px}
+  .badge{transform:rotate(-8deg)}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="oven"></div>
+  <div class="pattern"></div>
+  <div class="edge"></div><div class="edge2"></div>
+
+  <div class="top">
+    <div class="logo"><img src="img/logo.jpg" alt=""></div>
+    <div class="date" dir="ltr">EID AL ETIHAD<b>2 DEC · 55</b></div>
+  </div>
+
+  <div class="head">
+    <div class="eid">عيد الاتحاد</div>
+    <div class="num-wrap">
+      <svg class="ribbon" id="ribbon" viewBox="0 0 1080 190" preserveAspectRatio="none"></svg>
+      <div class="num">55</div>
+    </div>
+    <div class="greet">كل عام <span>والإمارات</span> بخير</div>
+  </div>
+
+  <div class="offer">
+    <div class="pill">عرض عيد الاتحاد</div>
+    <div class="title">3 بيتزا <em>وسط</em></div>
+  </div>
+
+  <div class="pizzas">
+    <div class="pz a"><img src="img/p1.jpg" alt=""></div>
+    <div class="pz b"><img src="img/p2.jpg" alt=""></div>
+    <div class="pz c"><img src="img/p3.jpg" alt=""></div>
+  </div>
+
+  <div class="badge"><div class="burst"></div>
+    <div class="in"><div class="only">فقط بـ</div><div class="price">55</div><div class="cur">درهم</div></div>
+  </div>
+
+  <i class="spark" style="--s:34px;top:250px;right:150px"></i>
+  <i class="spark" style="--s:20px;top:330px;left:130px"></i>
+  <i class="spark" style="--s:26px;top:190px;left:250px"></i>
+  <i class="spark" style="--s:16px;top:470px;right:240px"></i>
+
+  <div class="foot"><div class="bars"></div>
+    <div class="brand">فرن الشام<small>للفطائر والمعجنات</small></div>
+    <div class="note">العرض لفترة محدودة<br>بمناسبة عيد الاتحاد الـ55</div>
+    <div class="cta">اطلب الآن</div>
+  </div>
+</div>
+<script>
+  // waving UAE flag ribbon
+  const svg=document.getElementById('ribbon'),W=1080,band=44,amp=22,T0=18;
+  const y=(x,o)=>T0+o+amp*Math.sin(x/1080*Math.PI*2.2+0.6);
+  const path=(o)=>{let d=`M0 ${y(0,o)}`;for(let x=10;x<=W;x+=10)d+=` L${x} ${y(x,o)}`;
+    for(let x=W;x>=0;x-=10)d+=` L${x} ${y(x,o+band)}`;return d+'Z'};
+  const cols=['#009739','#ffffff','#111111'];
+  let s='<defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity=".3"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>';
+  cols.forEach((c,i)=>s+=`<path d="${path(i*band)}" fill="${c}"/>`);
+  // red hoist band on the right (RTL)
+  let r=`M${W-150} ${y(W-150,0)}`;for(let x=W-140;x<=W;x+=10)r+=` L${x} ${y(x,0)}`;
+  for(let x=W;x>=W-150;x-=10)r+=` L${x} ${y(x,band*3)}`;
+  s+=`<path d="${r}Z" fill="#EF3340"/>`;
+  s+=`<path d="${path(0).replace(/Z$/,'')}" fill="none"/>`;
+  let all=`M0 ${y(0,0)}`;for(let x=10;x<=W;x+=10)all+=` L${x} ${y(x,0)}`;for(let x=W;x>=0;x-=10)all+=` L${x} ${y(x,band*3)}`;
+  s+=`<path d="${all}Z" fill="url(#sh)"/>`;
+  svg.innerHTML=s;
+</script>
+</body>
+</html>
