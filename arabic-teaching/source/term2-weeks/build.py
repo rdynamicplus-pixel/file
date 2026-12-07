@@ -13,7 +13,7 @@ from docx import Document
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from content import LESSONS, STD, SKILL_AR, SKILL_FILE, EXIT_NOTE
+from content import LESSONS, STD, SKILL_AR, SKILL_FILE, EXIT_NOTE, EXIT_LINKS
 
 TPL = os.path.join(HERE, '..', 'warda', 'l5-vocab.pptx')
 PLAN_TPL = os.path.join(HERE, '..', 'warda', 'l5-vocab-plan.docx')
@@ -346,9 +346,26 @@ def exit_slide(s, spec):
     set_text(ov, 'تذكرة خروج', size=36, color='FFFFFF', bold=True, align='c', autosize=False)
     s.shapes.add_picture(A('thinker.png'), Inches(2.5), Inches(0.2), Inches(1.6), Inches(1.5))
     items = spec['items']
-    items_list(s, items, 2.6, 1.7, 10.5, 4.15, blank=True)
-    wb = box(s, 4.5, 6.05, 7.0, 0.75, fill='FFFFFF', line='E69138', lw=2.25, adj=0.2)
-    set_text(wb, EXIT_NOTE, size=18, color='7F7F7F', align='c')
+    link = spec.get('link')
+    if not link:
+        items_list(s, items, 2.6, 1.7, 10.5, 4.15, blank=True)
+        wb = box(s, 4.5, 6.05, 7.0, 0.75, fill='FFFFFF', line='E69138', lw=2.25, adj=0.2)
+        set_text(wb, EXIT_NOTE, size=18, color='7F7F7F', align='c')
+        return s
+    import qrcode, hashlib
+    qp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qr', hashlib.md5(link.encode()).hexdigest()[:10] + '.png')
+    os.makedirs(os.path.dirname(qp), exist_ok=True)
+    if not os.path.exists(qp):
+        qrcode.make(link, border=1, box_size=12).save(qp)
+    items_list(s, items, 4.55, 1.7, 8.55, 4.15, blank=True)
+    fr = box(s, 2.3, 1.75, 2.05, 2.55, fill='FFFFFF', line='E69138', lw=2.25, adj=0.08)
+    s.shapes.add_picture(qp, Inches(2.42), Inches(1.85), Inches(1.8), Inches(1.8))
+    cap = box(s, 2.3, 3.68, 2.05, 0.55, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE)
+    set_text(cap, 'امسح الرمز ⬆', size=14, color='B45F06', bold=True, align='c')
+    wb = box(s, 3.2, 6.05, 8.9, 0.75, fill='FFFFFF', line='E69138', lw=2.25, adj=0.2)
+    short = link.replace('https://', '')
+    set_text(wb, [('أجيب عن الأسئلة عبر Wordwall', {'rtl': True, 'bold': True}), (short, {'rtl': False})],
+             size=15, color='1F4E79', align='c')
     return s
 
 
@@ -380,6 +397,8 @@ def build_deck(lesson, skill):
     d = Deck()
     objectives_slide(d, lesson, skill, deck)
     for spec in deck['slides']:
+        if spec['type'] == 'exit':
+            spec = dict(spec, link=EXIT_LINKS.get((lesson['level'], lesson['week'], skill)))
         build_slide(d, spec)
     return d
 

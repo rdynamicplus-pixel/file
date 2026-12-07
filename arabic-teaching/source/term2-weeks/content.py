@@ -68,6 +68,11 @@ CROPS = {
  'b26_hex':     ('B', 26, (0.10, 0.31, 0.79, 0.76)),
 }
 
+# Wordwall exit-ticket links: (level, week, skill) -> url
+EXIT_LINKS = {
+    ('L5', 1, 'vocab'): 'https://wordwall.net/ar/resource/125571667',
+}
+
 EXIT_NOTE = 'رابط Wordwall / رمز QR (يضيفه المعلم)'
 
 LESSONS = []
