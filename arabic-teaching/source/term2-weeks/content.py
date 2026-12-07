@@ -629,3 +629,8 @@ L['decks']['write'] = {
    'items': ['أرتب عناصر الرسالة: (الخاتمة – التحية – الموضوع)', 'أكتب جملة إقناع واحدة لوالديّ.', 'ما الفرق بين الرسالة الشخصية والرسمية؟']},
  ]}
 LESSONS.append(L)
+
+# Week 3
+from content_w3 import W3_CROPS, W3_LESSONS
+CROPS.update(W3_CROPS)
+LESSONS += W3_LESSONS
